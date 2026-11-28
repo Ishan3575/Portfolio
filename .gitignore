@@ -4,3 +4,5 @@ antigravity_chat_backups/
 # OS metadata
 .DS_Store
 Thumbs.db
+.vercel
+.env*

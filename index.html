@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Osamu Dazai • Cosmic Portfolio</title>
-  
-  <!-- Google Fonts for High Aesthetic Typography -->
+  <title>Ishan Janwa • Cosmic Glass Portfolio</title>
+
+  <!-- Google Fonts for Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Stylesheet with Cache-Buster -->
-  <link rel="stylesheet" href="style.css?v=2.6">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=3.0">
 
   <!-- Three.js (r128) & GSAP (Local offline vendor scripts with CDN fallback) -->
   <script src="vendor-three.min.js"></script>
@@ -29,237 +29,179 @@
 </head>
 <body>
 
-  <!-- ======================================================================
-       LIVE 3D COSMOS ENGINE & DYNAMIC MOVING BACKGROUND LAYERS
-       ====================================================================== -->
   <!-- Layer 1: Three.js 3D Interactive Particles & Celestial Bodies -->
   <div id="cosmos-canvas-container"></div>
-  
-  <!-- Layer 2: Moving Deep Space & Galaxy Visual Horizons (Randomized in Motion) -->
+
+  <!-- Layer 2: Moving Deep Space & Galaxy Visual Horizons -->
   <div id="cosmic-image-bg-layer" class="cosmic-image-backdrop">
     <div class="cosmic-bg-slide slide-a active"></div>
     <div class="cosmic-bg-slide slide-b"></div>
   </div>
 
-  <!-- Layer 3: Contrast Glass Vignette (Ensures all text & boxes stay crystal clear) -->
+  <!-- Layer 3: Contrast Glass Vignette -->
   <div class="cosmos-overlay-vignette"></div>
 
-  <!-- ======================================================================
-       MAIN APPLICATION WRAPPER
-       ====================================================================== -->
   <div class="app-wrapper">
 
     <!-- Top Navigation Bar -->
     <header class="top-navbar">
       <div class="brand-crest">
-        <div class="crest-icon reveal-text delay-1">太</div>
+        <div class="crest-icon reveal-text delay-1">IJ</div>
         <div class="brand-info">
-          <h1 class="reveal-text delay-2">Osamu Dazai</h1>
-          <span class="reveal-text delay-3">ARMED DETECTIVE AGENCY • 武装探偵社</span>
+          <h1 class="reveal-text delay-2">Ishan Janwa</h1>
+          <span class="reveal-text delay-3">B.TECH CSE (AI/ML) • NEWTON SCHOOL OF TECHNOLOGY</span>
         </div>
       </div>
 
-      <!-- Cosmic Controls (Subtle & Clean: audio toggle & ability trigger) -->
+      <nav class="top-nav-links" aria-label="Portfolio sections">
+        <a href="#about" class="nav-jump-link">About</a>
+        <a href="#skills" class="nav-jump-link">Skills</a>
+        <a href="#open-source" class="nav-jump-link">S&amp;AI PRs</a>
+        <a href="#projects" class="nav-jump-link">Projects</a>
+        <a href="#education" class="nav-jump-link">Education</a>
+        <a href="#contact" class="nav-jump-link">Contact</a>
+      </nav>
+
       <div class="nav-actions">
-        <!-- Ambient Sound Synthesizer Toggle -->
         <button id="toggle-audio-btn" class="action-btn" title="Toggle Cosmic Ambient Synthesizer">
           🔇 Cosmos Ambient: OFF
         </button>
-
-        <!-- Ability Nullification Trigger -->
-        <button class="action-btn ability-btn trigger-ability" title="Activate Ability: No Longer Human">
-          ⚡ No Longer Human
+        <button class="action-btn ability-btn trigger-ability" title="Trigger Cosmic Pulse">
+          ⚡ Cosmic Pulse
         </button>
       </div>
     </header>
 
+    <!-- Quick Contact Strip (Top, non-blocking, clickable redirects) -->
+    <div class="top-contact-strip">
+      <a href="mailto:janwaishan35@gmail.com" class="quick-contact-pill" title="Send Email">✉️ janwaishan35@gmail.com ↗</a>
+      <a href="tel:+918690936177" class="quick-contact-pill" title="Call Mobile">📞 +91 8690936177 ↗</a>
+      <a href="https://wa.me/917568936177" target="_blank" rel="noopener noreferrer" class="quick-contact-pill" title="Message on WhatsApp">💬 WhatsApp ↗</a>
+      <a href="https://github.com/Ishan3575" target="_blank" rel="noopener noreferrer" class="quick-contact-pill" title="GitHub Profile">🐙 github.com/Ishan3575 ↗</a>
+      <a href="https://www.linkedin.com/in/ishan-janwa-1359a1452" target="_blank" rel="noopener noreferrer" class="quick-contact-pill" title="LinkedIn Profile">💼 LinkedIn ↗</a>
+    </div>
+
     <!-- ====================================================================
-         HERO SECTION: Left Aesthetic Profile Box & Right Comprehensive Details
+         HERO: Left Glass Profile Card & Right Section 1 (About Me)
          ==================================================================== -->
     <main class="hero-cosmos-grid">
 
-      <!-- ------------------------------------------------------------------
-           LEFT SIDE: The Aesthetic Pop-Out Profile Box
-           Default: Sleek & Compact. On Hover: Pops out 1.5X + Zooms into Galaxy!
-           ------------------------------------------------------------------ -->
       <aside class="profile-card-wrapper">
         <div class="profile-card" id="main-profile-card">
-          
           <div class="profile-header">
-            <!-- Glowing Avatar with your selected Dazai image -->
             <div class="avatar-container">
               <div class="avatar-halo-ring"></div>
-              <img src="images/dazai%20fanart.jpg" alt="Osamu Dazai Profile Art" class="profile-avatar-img">
+              <img src="Images/PHOTO-2026-11-28-19-51-46.jpg" alt="Ishan Janwa Profile Photo" class="profile-avatar-img">
             </div>
 
-            <!-- Status Indicator -->
             <div class="status-badge">
               <span class="dot"></span>
-              <span>Active Detective • Seeking Double Suicide</span>
+              <span>1st Year B.Tech • Open to Internships</span>
             </div>
 
-            <!-- Name & Kanji -->
             <h2 class="profile-name">
-              Osamu Dazai
-              <span class="kanji">太宰 治</span>
+              Ishan Janwa
+              <span class="kanji">@Ishan3575</span>
             </h2>
-            <div class="profile-title">Senior Strategist &amp; Special Investigator</div>
+            <div class="profile-title">Software Developer &amp; AI/ML Researcher</div>
           </div>
 
-          <!-- Metadata Grid: Age, Affiliation, Ability, Origin -->
           <div class="profile-meta-grid">
             <div class="meta-item">
-              <span class="meta-label">Age</span>
-              <span class="meta-value highlight-cyan type-field" data-type-text="22 Years">22 Years</span>
+              <span class="meta-label">Degree</span>
+              <span class="meta-value highlight-cyan type-field" data-type-text="B.Tech CSE (AI/ML)">B.Tech CSE (AI/ML)</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Birthday</span>
-              <span class="meta-value type-field" data-type-text="June 19">June 19</span>
+              <span class="meta-label">Year</span>
+              <span class="meta-value type-field" data-type-text="1st Year (2026)">1st Year (2026)</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Affiliation</span>
-              <span class="meta-value type-field" data-type-text="Armed Detective Agency">Armed Detective Agency</span>
+              <span class="meta-label">Institute</span>
+              <span class="meta-value type-field" data-type-text="Newton School of Tech">Newton School of Tech</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Past Rank</span>
-              <span class="meta-value highlight-rose type-field" data-type-text="Port Mafia Executive">Port Mafia Executive</span>
+              <span class="meta-label">Quant Tier</span>
+              <span class="meta-value highlight-rose type-field" data-type-text="Gold (~30 Alphas)">Gold (~30 Alphas)</span>
             </div>
           </div>
 
-          <!-- Special Ability Box -->
           <div class="ability-box">
             <div class="ability-header">
-              <span class="ability-tag">Special Ability</span>
-              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan);">人間失格</span>
+              <span class="ability-tag">Core Focus</span>
+              <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-cyan);">S&amp;AI • QUANT</span>
             </div>
-            <div class="ability-name type-field" data-type-text="No Longer Human">No Longer Human</div>
-            <p class="ability-desc type-field" data-type-text="All-nullifying ability that completely invalidates any other supernatural power upon physical skin contact.">
-              All-nullifying ability that completely invalidates any other supernatural power upon physical skin contact.
+            <div class="ability-name type-field" data-type-text="AI, Full-Stack &amp; Quant">AI, Full-Stack &amp; Quant</div>
+            <p class="ability-desc type-field" data-type-text="Building low-latency AI web apps, reproducible open-source tooling, and quantitative alpha models.">
+              Building low-latency AI web apps, reproducible open-source tooling, and quantitative alpha models.
             </p>
           </div>
+          <div class="card-hint">Hover to expand HUD</div>
         </div>
       </aside>
 
-      <!-- ------------------------------------------------------------------
-           RIGHT SIDE: Detailed Narrative, Interactive Hobbies & Education
-           ------------------------------------------------------------------ -->
-      <section class="profile-main-content">
+      <!-- SECTION 1: ABOUT ME -->
+      <section id="about" class="profile-main-content">
 
-        <!-- Narrative Glass Panel -->
         <article class="bio-glass-panel">
           <div class="section-label reveal-text delay-2">
-            <span>// PROFILE OVERVIEW &amp; PHILOSOPHY</span>
+            <span>// 01. ABOUT ME</span>
           </div>
-          <h2 class="section-title reveal-text delay-3">The Enigmatic Mind of Yokohama</h2>
+          <h2 class="section-title reveal-text delay-3">Ishan Janwa — Aspiring Software Developer &amp; AI Researcher</h2>
           <p class="bio-paragraph reveal-text delay-4">
-            Armed with sharp tactical intellect, unwavering composure, and an eccentric obsession with finding a partner for a graceful double suicide, I serve as a senior investigator at the <strong>Armed Detective Agency</strong>. Having once stood as the youngest executive in <strong>Port Mafia</strong> history, I now navigate both the daylight of Yokohama and the shadows beneath it to protect the vulnerable.
-          </p>
-          <p class="bio-paragraph reveal-text delay-5">
-            <em>"Justice is a weapon. It can be used to cause harm, but it cannot protect or save others."</em> — My life moves to the rhythms of classic literature, high-stakes mind games, and an eternal search for something worth living for.
+            I am a first-year <strong>B.Tech Computer Science &amp; Engineering (AI/ML)</strong> student at <strong>Newton School of Technology</strong> with a strong drive to become a versatile software developer and machine learning researcher. During this foundational stage, I am actively building across full-stack web and app development (frontend and backend), Python programming, prompt engineering, and AI model workflows. Alongside software engineering, I explore cybersecurity fundamentals and quantitative finance research, where I have reached the Gold tier by developing and submitting around 30 quantitative alphas. My objective is to secure software engineering and AI/ML internships where I can contribute to production-grade systems and applied research.
           </p>
         </article>
 
-        <!-- ----------------------------------------------------------------
-             INTERACTIVE HOBBIES WITH DYNAMIC PREVIEWS & COSMIC TRANSITIONS
-             Hovering over 'Novel Reading' shows transparent famous novels.
-             Hovering over 'Anime' shows Dazai fanarts & scenes.
-             ---------------------------------------------------------------- -->
+        <!-- Interactive Focus Areas (Triggers Holographic Glass Preview Dock) -->
         <div class="hobbies-section-wrapper">
           <div class="section-label">
-            <span>// INTERACTIVE PURSUITS &amp; HOBBIES</span>
+            <span>// INTERACTIVE FOCUS AREAS (HOVER TO INSPECT)</span>
           </div>
 
           <div class="hobbies-grid">
-
-            <!-- 1. Novel Reading (Triggers Famous Literature Preview) -->
             <div class="hobby-card" data-hobby-type="novel">
-              <div class="hobby-icon">📖</div>
-              <h3 class="hobby-title">Novel Reading</h3>
+              <div class="hobby-icon">🤖</div>
+              <h3 class="hobby-title">AI &amp; Prompting</h3>
               <p class="hobby-subtitle">
-                Devouring literary masterpieces: *No Longer Human*, *The Setting Sun*, Akutagawa, Dostoevsky.
+                Groq LPU streaming, Gemini Vision verification, Piper TTS, and S&amp;AI workflows.
               </p>
             </div>
 
-            <!-- 2. Anime & Manga (Triggers Dazai Fanart & Scenes) -->
             <div class="hobby-card" data-hobby-type="anime">
-              <div class="hobby-icon">🎭</div>
-              <h3 class="hobby-title">Anime &amp; Dazai Fanart</h3>
+              <div class="hobby-icon">📈</div>
+              <h3 class="hobby-title">Quant Finance</h3>
               <p class="hobby-subtitle">
-                Bungo Stray Dogs chronicles, ability awakening, Dark Era memories at Bar Lupin.
+                Gold-tier alpha researcher with ~30 submitted alphas including Excellent &amp; Good signals.
               </p>
             </div>
 
-            <!-- 3. Double Suicide Philosophy -->
             <div class="hobby-card" data-hobby-type="suicide">
-              <div class="hobby-icon">🌊</div>
-              <h3 class="hobby-title">Suicide Philosophy</h3>
+              <div class="hobby-icon">🧩</div>
+              <h3 class="hobby-title">S&amp;AI Open Source</h3>
               <p class="hobby-subtitle">
-                Studying *The Complete Guide to Suicide* and seeking an unburdensome, poetic departure with a beautiful lady.
+                10 verified PRs in S-AI-Projects/awk covering BATS tests, runners, and contract specs.
               </p>
             </div>
 
-            <!-- 4. Strategic Chess & Deduction -->
             <div class="hobby-card" data-hobby-type="chess">
-              <div class="hobby-icon">♟️</div>
-              <h3 class="hobby-title">Tactical Chess</h3>
+              <div class="hobby-icon">🛡️</div>
+              <h3 class="hobby-title">Full-Stack &amp; Security</h3>
               <p class="hobby-subtitle">
-                Orchestrating fifty moves ahead against opponents like Fyodor Dostoevsky and Francis Scott Key Fitzgerald.
+                Next.js, Node.js, REST APIs, server-side key isolation, and cybersecurity exploration.
               </p>
             </div>
-
           </div>
 
-          <!-- Dynamic Floating Holographic Preview Dock -->
           <div class="hologram-preview-dock" id="hologram-preview-dock">
             <div class="preview-dock-header">
               <div class="preview-dock-title" id="preview-dock-title-text">
-                📚 Famous Literature &amp; Influences
+                Technical Dossier
               </div>
               <div class="preview-dock-sub" id="preview-dock-sub-text">
                 HOVERING ARCHIVE
               </div>
             </div>
-            <div class="preview-grid-cards" id="preview-grid-cards">
-              <!-- Dynamically populated via app.js -->
-            </div>
-          </div>
-        </div>
-
-        <!-- ----------------------------------------------------------------
-             EDUCATION & INTELLECTUAL BACKGROUND
-             ---------------------------------------------------------------- -->
-        <div class="education-section-block">
-          <div class="section-label">
-            <span>// EDUCATION &amp; MENTORSHIP BACKGROUND</span>
-          </div>
-
-          <div class="education-grid">
-            <div class="edu-card">
-              <div class="edu-period">UNDERWORLD TUTELAGE • AGES 14 - 18</div>
-              <h3 class="edu-title">Strategic Syndicate Doctrines</h3>
-              <div class="edu-institution">Mentorship under Mori Ougai (Port Mafia Boss)</div>
-              <p class="edu-desc">
-                Rigorous training in tactical asymmetric warfare, human psychology manipulation, geopolitical infiltration, and defensive counter-intelligence.
-              </p>
-            </div>
-
-            <div class="edu-card">
-              <div class="edu-period">GOVERNMENT CLEARANCE • AGES 18 - 20</div>
-              <h3 class="edu-title">Legal Identity Purification</h3>
-              <div class="edu-institution">Ministry of Internal Affairs &amp; Special Ability Dept.</div>
-              <p class="edu-desc">
-                Two-year hiatus under the guidance of Chief Taneda to scrub criminal records and prepare for civilian agency deployment in accordance with Odasaku's dying wish.
-              </p>
-            </div>
-
-            <div class="edu-card">
-              <div class="edu-period">FIELD CERTIFICATION • AGES 20 - PRESENT</div>
-              <h3 class="edu-title">Armed Agency Detective License</h3>
-              <div class="edu-institution">Yokohama Armed Detective Agency HQ</div>
-              <p class="edu-desc">
-                Official accreditation for civilian rescue, supernatural crisis arbitration, and mentorship of rising ability users (Nakajima Atsushi).
-              </p>
-            </div>
+            <div class="preview-grid-cards" id="preview-grid-cards"></div>
           </div>
         </div>
 
@@ -267,237 +209,436 @@
     </main>
 
     <!-- ====================================================================
-         LOWER SECTIONS: Work Experience & Major Incident Case Files (Projects)
+         SECTION 2: SKILLS (Every skill links directly to applied code/PRs)
          ==================================================================== -->
-
-    <!-- Section: Work Experience Timeline -->
-    <section class="section-spacer">
+    <section id="skills" class="section-spacer">
       <div class="section-header-block">
-        <div class="section-label">// CHRONICLES OF SERVICE</div>
-        <h2 class="section-title">Work Experience &amp; Career History</h2>
+        <div class="section-label">// 02. TECHNICAL SKILLS &amp; APPLIED PROOF</div>
+        <h2 class="section-title">Skills Linked to Code &amp; Pull Requests</h2>
       </div>
 
-      <div class="timeline-container">
-
-        <!-- Role 1 -->
-        <div class="timeline-item">
-          <div class="timeline-node"><div class="timeline-node-inner"></div></div>
-          <div class="timeline-card">
-            <div class="timeline-role-row">
-              <h3 class="timeline-role">Senior Field Investigator &amp; Master Strategist</h3>
-              <span class="timeline-badge">2021 — PRESENT • CURRENT</span>
-            </div>
-            <div class="timeline-org">Armed Detective Agency (武装探偵社)</div>
-            <p class="timeline-body">
-              Responsible for high-priority crisis resolution, supernatural crime investigation, and inter-organizational diplomacy in Yokohama. Mentored Atsushi Nakajima in harnessing the Beast Beneath the Moonlight and executed counter-strategies against foreign syndicates.
-            </p>
-            <div class="timeline-highlights">
-              <span class="pill-tag">Threat Neutralization</span>
-              <span class="pill-tag">Cross-Faction Coordination</span>
-              <span class="pill-tag">Ability Nullification</span>
-              <span class="pill-tag">Yokohama Defense</span>
-            </div>
+      <div class="skills-grid">
+        <div class="skill-category-card">
+          <h3 class="skill-cat-title">Programming Languages</h3>
+          <div class="skill-links-wrap">
+            <a href="https://github.com/S-AI-Projects/awk/pull/70" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Python (Verification &amp; FOP) ↗</a>
+            <a href="https://github.com/Ishan3575/snai-practice-ai" target="_blank" rel="noopener noreferrer" class="skill-link-pill">TypeScript ↗</a>
+            <a href="https://github.com/Ishan3575/Go-outside-challenge" target="_blank" rel="noopener noreferrer" class="skill-link-pill">JavaScript (ES6+) ↗</a>
+            <a href="https://github.com/S-AI-Projects/awk/pull/67" target="_blank" rel="noopener noreferrer" class="skill-link-pill">AWK &amp; POSIX Shell ↗</a>
+            <a href="https://github.com/Ishan3575/Portfolio" target="_blank" rel="noopener noreferrer" class="skill-link-pill">HTML5 &amp; CSS3 ↗</a>
           </div>
         </div>
 
-        <!-- Role 2 -->
-        <div class="timeline-item">
-          <div class="timeline-node"><div class="timeline-node-inner"></div></div>
-          <div class="timeline-card">
-            <div class="timeline-role-row">
-              <h3 class="timeline-role">Underground Operative &amp; Independent Analyst</h3>
-              <span class="timeline-badge">2-YEAR HIATUS</span>
-            </div>
-            <div class="timeline-org">Special Operations Department (Ministry of Justice Liaison)</div>
-            <p class="timeline-body">
-              Vanished into the underground after the Mimic catastrophe. Preserved crucial intelligence channels, assisted government watchdogs in monitoring rogue ability organizations, and prepared for entry into public service.
-            </p>
-            <div class="timeline-highlights">
-              <span class="pill-tag">Deep Cover</span>
-              <span class="pill-tag">Intelligence Gathering</span>
-              <span class="pill-tag">Information Brokerage</span>
-            </div>
+        <div class="skill-category-card">
+          <h3 class="skill-cat-title">Frameworks, AI SDKs &amp; Web</h3>
+          <div class="skill-links-wrap">
+            <a href="https://github.com/Ishan3575/snai-practice-ai" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Next.js 16 &amp; React 19 ↗</a>
+            <a href="https://github.com/Ishan3575/snai-practice-ai" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Groq SDK (LPU Streaming) ↗</a>
+            <a href="https://github.com/Ishan3575/snai-practice-ai" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Tailwind CSS v4 ↗</a>
+            <a href="https://github.com/Ishan3575/Go-outside-challenge" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Node.js &amp; Gemini Vision API ↗</a>
+            <a href="https://github.com/tanmaychoudharyrbt-rgb/Blue_Axolotls/pull/2" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Piper TTS (Offline Speech) ↗</a>
+            <a href="https://github.com/Ishan3575/Portfolio" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Three.js &amp; GSAP ↗</a>
           </div>
         </div>
 
-        <!-- Role 3 -->
-        <div class="timeline-item">
-          <div class="timeline-node"><div class="timeline-node-inner"></div></div>
-          <div class="timeline-card">
-            <div class="timeline-role-row">
-              <h3 class="timeline-role">Executive of the Port Mafia (Youngest in History)</h3>
-              <span class="timeline-badge">AGE 14 — 18 • DARK ERA</span>
-            </div>
-            <div class="timeline-org">Port Mafia High Command</div>
-            <p class="timeline-body">
-              Commanded half of the Mafia's capital operations and strategic strike teams alongside partner Chuya Nakahara ("Twin Dark" / Soukoku). Led interrogation divisions with a 100% confession rate without ever sustaining a single serious failure.
-            </p>
-            <div class="timeline-highlights">
-              <span class="pill-tag">Twin Dark (双黒)</span>
-              <span class="pill-tag">Interrogation Command</span>
-              <span class="pill-tag">Tactical Supremacy</span>
-              <span class="pill-tag">Bar Lupin Brotherhood</span>
-            </div>
+        <div class="skill-category-card">
+          <h3 class="skill-cat-title">Tooling, Testing &amp; Quant Research</h3>
+          <div class="skill-links-wrap">
+            <a href="https://github.com/S-AI-Projects/awk/pull/71" target="_blank" rel="noopener noreferrer" class="skill-link-pill">BATS Automated Testing ↗</a>
+            <a href="https://github.com/S-AI-Projects/awk/pull/69" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Git &amp; GitHub PR Workflows ↗</a>
+            <a href="https://github.com/S-AI-Projects/awk/pull/63" target="_blank" rel="noopener noreferrer" class="skill-link-pill">Reproducibility &amp; SHA256 Checks ↗</a>
+            <a href="#education" class="skill-link-pill">Quantitative Alpha Modeling (Gold Tier) ↗</a>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- Section: Major Projects & Incident Case Files -->
-    <section class="section-spacer">
+    <!-- ====================================================================
+         SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (3 Marks - Highest Weight)
+         ==================================================================== -->
+    <section id="open-source" class="section-spacer">
       <div class="section-header-block">
-        <div class="section-label">// OPERATIONAL CASE FILES</div>
-        <h2 class="section-title">Major Operations &amp; Projects</h2>
+        <div class="section-label">// 03. S&amp;AI OPEN-SOURCE CONTRIBUTIONS</div>
+        <h2 class="section-title">S&amp;AI Pull Requests &amp; Open-Source Work</h2>
+      </div>
+
+      <div class="repo-banner-glass">
+        <div>
+          <div class="project-code">PRIMARY COURSE REPOSITORY • GITHUB HANDLE: @Ishan3575</div>
+          <h3 class="project-title" style="margin-bottom: 0.2rem;">S-AI-Projects/awk</h3>
+          <p class="pr-detail">10 verified pull requests (Tasks <strong>R06-T041</strong> through <strong>R06-T050</strong>) implementing isolated test runners, contract documentation, mutation checks, and reproducibility verification.</p>
+        </div>
+        <a href="https://github.com/S-AI-Projects/awk" target="_blank" rel="noopener noreferrer" class="glass-link-btn">
+          View Repository ↗
+        </a>
+      </div>
+
+      <div class="pr-grid">
+
+        <!-- PR #71: R06-T050 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T050 • PR #71</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Explain subtle contract cases in scrabble-score</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Added a decision table in <code>exercises/practice/scrabble-score/.docs/hints.md</code> and automated verification script <code>work/R06-T050/check.py</code> validating 12 BATS tests.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Clarifies uppercase normalization, character splitting via <code>split(//)</code>, and unspecified contract boundaries without leaking the solution.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/71" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #71 ↗</a>
+        </article>
+
+        <!-- PR #70: R06-T049 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T049 • PR #70</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Run yacht without altering its learner files</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Built an isolated sandbox runner in <code>tools/course_checks/r06-t049.py</code>, maintenance docs in <code>docs/maintenance/yacht.md</code>, and SHA256 stub checks in <code>work/R06-T049/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Guarantees all 29 BATS tests run against the reference in a temporary directory while cryptographically proving learner starter files remain untouched.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/70" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #70 ↗</a>
+        </article>
+
+        <!-- PR #69: R06-T048 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T048 • PR #69</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Map maintained files for poker and add configuration checker</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Added <code>docs/maintenance/poker.md</code>, path-validation checker <code>tools/course_checks/r06-t048.py</code>, and 37-test BATS verification in <code>work/R06-T048/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Prevents path-traversal vulnerabilities and catches broken exercise metadata fixtures (missing reference, missing test, or outside-exercise paths) early.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/69" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #69 ↗</a>
+        </article>
+
+        <!-- PR #68: R06-T047 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T047 • PR #68</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Add AWK-specific guidance for luhn</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Authored <code>exercises/practice/luhn/.docs/hints.md</code> and created <code>work/R06-T047/check.py</code> to validate all 22 BATS cases and micro-example outputs.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Helps learners avoid subtle AWK lexicographical string-vs-numeric comparison bugs during arithmetic coercion in <code>luhn_digit</code>.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/68" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #68 ↗</a>
+        </article>
+
+        <!-- PR #67: R06-T046 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T046 • PR #67</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Explain two approaches to word-count in AWK</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Wrote approach guide in <code>exercises/practice/word-count/.docs/hints.md</code>, portable solution <code>work/R06-T046/alternative.awk</code>, and equivalence checker <code>check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Contrasts GNU AWK <code>FPAT</code> field parsing with portable POSIX <code>match()</code>/<code>substr()</code> iteration while proving 100% output equivalence across 14 BATS tests.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/67" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #67 ↗</a>
+        </article>
+
+        <!-- PR #66: R06-T045 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T045 • PR #66</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Measure scaling and document space-age reference complexity</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Documented loop invariants in <code>example.awk</code>, wrote <code>docs/maintenance/space-age.md</code>, and built multi-size benchmark script <code>work/R06-T045/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Separates constant-time per-record algorithmic work from AWK process startup overhead by measuring median latency across 1, 100, and 1000 records.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/66" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #66 ↗</a>
+        </article>
+
+        <!-- PR #65: R06-T044 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T044 • PR #65</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Clarify eliuds-eggs reference implementation with invariant comment</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Renamed variables to <code>egg_count</code> and <code>value</code> in <code>example.awk</code>, added bitwise loop invariant comments, and verified 4 BATS tests via <code>work/R06-T044/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Improves maintainer readability and documents the bitwise popcount termination condition without altering behavior.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/65" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #65 ↗</a>
+        </article>
+
+        <!-- PR #64: R06-T043 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T043 • PR #64</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Find a test that distinguishes a wrong two-fer implementation</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Added diagnostic hints in <code>hints.md</code>, mutation analysis in <code>docs/maintenance/two-fer.md</code>, and automated mutant testing in <code>work/R06-T043/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Proves the <code>empty file given</code> test case catches a subtle <code>NR</code> vs <code>NF</code> bug where blank records fail the contract.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/64" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #64 ↗</a>
+        </article>
+
+        <!-- PR #63: R06-T042 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T042 • PR #63</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Make Pascal's Triangle test generation reproducible</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Documented generator inputs in <code>docs/maintenance/pascals-triangle.md</code>, added dual-copy check <code>tools/course_checks/r06-t042.py</code>, and verified 9 tests in <code>check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Ensures deterministic test-suite regeneration across clean repository clones after timestamp normalization.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/63" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #63 ↗</a>
+        </article>
+
+        <!-- PR #62: R06-T041 -->
+        <article class="pr-card">
+          <div>
+            <div class="pr-card-top">
+              <span class="pr-task-id">R06-T041 • PR #62</span>
+              <span class="pr-state-badge">OPEN</span>
+            </div>
+            <h3 class="pr-title">Explain kindergarten-garden canonical case decisions</h3>
+            <p class="pr-detail"><strong>Modifications:</strong> Added explanatory TOML comments for canonical cases, UUID-to-test mapping in <code>docs/maintenance/kindergarten-garden.md</code>, and 17-test verification in <code>work/R06-T041/check.py</code>.</p>
+            <p class="pr-detail"><strong>Technical Rationale:</strong> Preserves traceability between upstream Exercism problem specifications and AWK test coverage with zero excluded cases.</p>
+          </div>
+          <a href="https://github.com/S-AI-Projects/awk/pull/62" target="_blank" rel="noopener noreferrer" class="glass-link-btn">View PR #62 ↗</a>
+        </article>
+
+      </div>
+
+      <!-- Additional Merged Open-Source Contributions -->
+      <div class="repo-banner-glass" style="margin-top: 1.75rem; border-color: var(--border-glass);">
+        <div>
+          <div class="project-code">ADDITIONAL OPEN-SOURCE CONTRIBUTIONS • MERGED PRS</div>
+          <h3 class="project-title" style="font-size: 1.1rem; margin-bottom: 0.35rem;">tanmaychoudharyrbt-rgb/Blue_Axolotls</h3>
+          <p class="pr-detail">
+            Contributed two merged features:
+            <a href="https://github.com/tanmaychoudharyrbt-rgb/Blue_Axolotls/pull/2" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">PR #2 (Local Piper TTS Module)</a>
+            implementing offline OGG/WAV speech synthesis for Telegram voice digests without cloud APIs, and
+            <a href="https://github.com/tanmaychoudharyrbt-rgb/Blue_Axolotls/pull/4" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">PR #4 (Calendar Reminder)</a>
+            for deadline scheduling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: PROJECTS (2.5 Marks)
+         ==================================================================== -->
+    <section id="projects" class="section-spacer">
+      <div class="section-header-block">
+        <div class="section-label">// 04. FEATURED TECHNICAL PROJECTS</div>
+        <h2 class="section-title">Original Engineering Projects</h2>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Case 1 -->
-        <div class="project-card">
+        <!-- Project 1 (Most Prominent): Verdant AI (snai-practice-ai) -->
+        <article class="project-card featured-project">
           <div>
-            <div class="project-code">INCIDENT FILE #01 • YOKOHAMA THREAT</div>
-            <h3 class="project-title">The Azure Messenger Bombing</h3>
-            <p class="project-desc">
-              Uncovered a multi-stage conspiracy to frame the Armed Detective Agency through orchestrated train bombings and high-stakes hostages, predicting the culprit's motive and safeguarding civic peace.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="case-status">✓ RESOLVED • AGENCY VINDICATED</span>
-            <span class="pill-tag">Deduction</span>
-          </div>
-        </div>
+            <div class="project-code">FEATURED PROJECT #01 • MOST PROMINENT</div>
+            <h3 class="project-title">Verdant AI — Groq LPU Chat Platform</h3>
 
-        <!-- Case 2 -->
-        <div class="project-card">
-          <div>
-            <div class="project-code">INCIDENT FILE #02 • THREE-WAY WAR</div>
-            <h3 class="project-title">The Guild &amp; Moby Dick Descent</h3>
-            <p class="project-desc">
-              Formulated the joint contingency plan between the Agency and the Port Mafia. Re-formed the legendary "Twin Dark" to breach the enemy stronghold and safely crash-landed the airborne fortress Moby Dick away from the metropolis.
-            </p>
+            <div class="project-detail-list">
+              <p class="project-detail-item">
+                <strong>Problem Statement:</strong> Standard AI chat interfaces often suffer from sluggish token latency, expose API keys or private histories on external servers, and lack integrated real-time web grounding.
+              </p>
+              <p class="project-detail-item">
+                <strong>Solution Architecture:</strong> Built a Next.js 16 App Router platform with server-side API proxies (<code>/api/chat</code>, <code>/api/models</code>) that stream sub-second completions via Groq LPUs, optionally ground answers with Tavily/Serper web search citations, and persist all conversations locally in browser <code>localStorage</code>.
+              </p>
+              <p class="project-detail-item">
+                <strong>Tech Stack:</strong> Next.js 16 (Turbopack), React 19, TypeScript, Tailwind CSS v4, Groq SDK, Lucide React, React Markdown &amp; Highlight.js.
+              </p>
+              <p class="project-detail-item">
+                <strong>Individual Contribution:</strong> Sole developer — architected the streaming backend routes, dynamic model picker, temperature/Top-P controls, and organic animated canvas UI.
+              </p>
+            </div>
           </div>
           <div class="project-footer">
-            <span class="case-status">✓ CITY SAVED • STRATEGIC VICTORY</span>
-            <span class="pill-tag">Soukoku</span>
+            <a href="https://github.com/Ishan3575/snai-practice-ai" target="_blank" rel="noopener noreferrer" class="glass-link-btn">
+              GitHub Repo &amp; Docs ↗
+            </a>
+            <span class="pill-tag">Next.js • Groq</span>
           </div>
-        </div>
+        </article>
 
-        <!-- Case 3 -->
-        <div class="project-card">
+        <!-- Project 2: Touch Grass / WanderWild (Go-outside-challenge) -->
+        <article class="project-card featured-project">
           <div>
-            <div class="project-code">INCIDENT FILE #03 • DRAGON HEAD REDUX</div>
-            <h3 class="project-title">Dead Apple: Shibusawa's Mist</h3>
-            <p class="project-desc">
-              Infiltrated Tatsuhiko Shibusawa's fortress during the ability-separating mist crisis. Counter-neutralized a world-threatening singularity from within through tactical sacrifice and ability cancellation.
-            </p>
-          </div>
-          <div class="project-footer">
-            <span class="case-status">✓ SINGULARITY CRUSHED</span>
-            <span class="pill-tag">Nullification</span>
-          </div>
-        </div>
+            <div class="project-code">FEATURED PROJECT #02 • HACKTOBERFEST WEEK 1</div>
+            <h3 class="project-title">Touch Grass (WanderWild) — Outdoor Challenge</h3>
 
-        <!-- Case 4 -->
-        <div class="project-card">
-          <div>
-            <div class="project-code">INCIDENT FILE #04 • MEURSAULT GAMBIT</div>
-            <h3 class="project-title">Meursault High-Security Mind Game</h3>
-            <p class="project-desc">
-              Engaged in a transatlantic mental duel with Fyodor Dostoevsky while incarcerated in Meursault Prison. Engineered an impossible escape protocol through coded communication using heartbeat rhythms.
-            </p>
+            <div class="project-detail-list">
+              <p class="project-detail-item">
+                <strong>Problem Statement:</strong> Digital habit trackers rarely motivate real-world outdoor ecological action, and client-side point systems are easily spoofed without genuine photo verification.
+              </p>
+              <p class="project-detail-item">
+                <strong>Solution Architecture:</strong> Engineered a full-stack web app with Leaflet park discovery and a Node.js backend (<code>POST /api/verify</code>) that evaluates before/after outdoor photos using Google Gemini 3.8 Flash multimodal vision, enforces server-side 2× bonus-window scoring, and updates global/local leaderboards.
+              </p>
+              <p class="project-detail-item">
+                <strong>Tech Stack:</strong> Node.js, Vanilla JavaScript, HTML5, CSS3, Leaflet Maps, Google Gemini 3.8 Flash Vision API, Render Deployment.
+              </p>
+              <p class="project-detail-item">
+                <strong>Individual Contribution:</strong> Sole developer — designed the challenge flow, server-side Gemini photo verification route, anti-duplicate scoring logic, and leaderboard UI.
+              </p>
+            </div>
           </div>
           <div class="project-footer">
-            <span class="case-status">✓ CHECKMATE EXECUTED</span>
-            <span class="pill-tag">Grandmaster</span>
+            <a href="https://github.com/Ishan3575/Go-outside-challenge" target="_blank" rel="noopener noreferrer" class="glass-link-btn">
+              GitHub Repo &amp; Docs ↗
+            </a>
+            <span class="pill-tag">Node.js • Gemini</span>
           </div>
-        </div>
+        </article>
+
+        <!-- Project 3: Cosmic Glass Portfolio -->
+        <article class="project-card">
+          <div>
+            <div class="project-code">PROJECT #03 • INTERACTIVE 3D WEB</div>
+            <h3 class="project-title">3D Cosmic Glass Portfolio</h3>
+
+            <div class="project-detail-list">
+              <p class="project-detail-item">
+                <strong>Problem Statement:</strong> Static developer portfolios rarely demonstrate real-time graphics programming or interactive audio-visual engineering alongside academic documentation.
+              </p>
+              <p class="project-detail-item">
+                <strong>Solution Architecture:</strong> Built a frosted-glass UI layered over a Three.js 3D celestial particle simulation with GSAP transitions, procedural Web Audio API ambient synthesis, and an expanding profile HUD.
+              </p>
+              <p class="project-detail-item">
+                <strong>Tech Stack:</strong> HTML5, CSS3 (Backdrop-Filter Glassmorphism), Vanilla JS, Three.js (r128), GSAP, Web Audio API.
+              </p>
+              <p class="project-detail-item">
+                <strong>Individual Contribution:</strong> Sole developer — implemented the 3D cosmos engine, glassmorphic design system, and responsive portfolio architecture.
+              </p>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/Ishan3575/Portfolio" target="_blank" rel="noopener noreferrer" class="glass-link-btn">
+              GitHub Repo &amp; Docs ↗
+            </a>
+            <span class="pill-tag">Three.js • GSAP</span>
+          </div>
+        </article>
 
       </div>
     </section>
 
-    <!-- Section: Tactical Matrix & Combat Stats -->
-    <section class="section-spacer">
+    <!-- ====================================================================
+         SECTION 5: EDUCATION & ACHIEVEMENTS (1 Mark)
+         ==================================================================== -->
+    <section id="education" class="section-spacer">
       <div class="section-header-block">
-        <div class="section-label">// TACTICAL CAPABILITIES</div>
-        <h2 class="section-title">Ability &amp; Intelligence Matrix</h2>
+        <div class="section-label">// 05. EDUCATION &amp; VERIFIED ACHIEVEMENTS</div>
+        <h2 class="section-title">Academic Background &amp; Milestones</h2>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Tactical Foresight &amp; Strategy</span>
-            <span class="stat-pct">99%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 99%;"></div>
+      <div class="education-grid">
+        <div class="edu-card">
+          <div class="edu-period">2026 — 2030 (EXPECTED) • 1ST YEAR</div>
+          <h3 class="edu-title">B.Tech in CSE (AI &amp; ML)</h3>
+          <div class="edu-institution">Newton School of Technology</div>
+          <p class="edu-desc">
+            Currently in 1st Year focusing on Python (FOP), AI training &amp; prompting workflows (S&amp;AI), software engineering, and machine learning foundations.
+          </p>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-period">2025 • COMPETITIVE EXAM</div>
+          <h3 class="edu-title">JEE Main 2025 — 96th Percentile</h3>
+          <div class="edu-institution">National Testing Agency (NTA) • Class 12th: 83% | Class 10th: 70%</div>
+          <p class="edu-desc">
+            Secured 96th percentile in JEE Main 2025 alongside 83% in Class 12th board examinations and 70% in Class 10th.
+          </p>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-period">NOV 2026 • WORLDQUANT BRAIN CHALLENGE</div>
+          <h3 class="edu-title">WorldQuant Gold &amp; Silver Level</h3>
+          <div class="edu-institution">Authorized by Nitish Maini, Chief Strategy Officer</div>
+          <p class="edu-desc">
+            Achieved both Silver and Gold levels in the WorldQuant Challenge by researching and submitting ~30 quantitative alphas, including Excellent- and Good-rated signals.
+          </p>
+          <iframe class="cert-preview-frame" src="assets/certificates/worldquant-gold.pdf#toolbar=0&navpanes=0" title="WorldQuant Gold Certificate"></iframe>
+          <div style="margin-top: 0.75rem;">
+            <a href="assets/certificates/worldquant-gold.pdf" target="_blank" rel="noopener noreferrer" class="glass-link-btn">Open Full Certificate ↗</a>
           </div>
         </div>
 
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Ability Nullification (No Longer Human)</span>
-            <span class="stat-pct">100%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 100%;"></div>
+        <div class="edu-card">
+          <div class="edu-period">OCT 24–25, 2026 • MLH + DEV • NST</div>
+          <h3 class="edu-title">Hacktoberfest 26 Hackathon</h3>
+          <div class="edu-institution">Major League Hacking (MLH) &amp; Newton School of Technology</div>
+          <p class="edu-desc">
+            Participated in the Hacktoberfest 26 hackathon (Oct 24–25, 2026) organized by Major League Hacking (MLH) and DEV at Newton School of Technology, earning a Certificate of Achievement as a participant.
+          </p>
+          <iframe class="cert-preview-frame" src="assets/certificates/hacktoberfest-2026.pdf#toolbar=0&navpanes=0" title="Hacktoberfest 26 Certificate"></iframe>
+          <div style="margin-top: 0.75rem;">
+            <a href="assets/certificates/hacktoberfest-2026.pdf" target="_blank" rel="noopener noreferrer" class="glass-link-btn">Open Full Certificate ↗</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Psychological Warfare &amp; Deduction</span>
-            <span class="stat-pct">98%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 98%;"></div>
-          </div>
-        </div>
+    <!-- ====================================================================
+         SECTION 6: CONTACT (1 Mark)
+         ==================================================================== -->
+    <section id="contact" class="section-spacer">
+      <div class="section-header-block">
+        <div class="section-label">// 06. CONTACT &amp; PROFILES</div>
+        <h2 class="section-title">Connect With Me</h2>
+      </div>
 
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Charisma &amp; Persuasion</span>
-            <span class="stat-pct">96%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 96%;"></div>
-          </div>
-        </div>
+      <div class="contact-grid">
+        <a href="mailto:janwaishan35@gmail.com" class="contact-card">
+          <span class="contact-label">Professional Email</span>
+          <span class="contact-value">janwaishan35@gmail.com ↗</span>
+        </a>
 
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Suicidal Tenacity &amp; Eccentricity</span>
-            <span class="stat-pct">100%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 100%; background: linear-gradient(90deg, #f43f5e, #fb7185);"></div>
-          </div>
-        </div>
+        <a href="https://github.com/Ishan3575" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">GitHub (Course PR Account)</span>
+          <span class="contact-value">github.com/Ishan3575 ↗</span>
+        </a>
 
-        <div class="stat-item">
-          <div class="stat-header">
-            <span class="stat-title">Physical Combat &amp; Stamina</span>
-            <span class="stat-pct">74%</span>
-          </div>
-          <div class="stat-bar-track">
-            <div class="stat-bar-fill" style="width: 74%;"></div>
-          </div>
-        </div>
+        <a href="https://www.linkedin.com/in/ishan-janwa-1359a1452" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">LinkedIn Profile</span>
+          <span class="contact-value">linkedin.com/in/ishan-janwa-1359a1452 ↗</span>
+        </a>
+
+        <a href="tel:+918690936177" class="contact-card">
+          <span class="contact-label">Mobile Number</span>
+          <span class="contact-value">+91 8690936177 ↗</span>
+        </a>
+
+        <a href="https://wa.me/917568936177" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">+91 7568936177 ↗</span>
+        </a>
       </div>
     </section>
 
     <!-- Footer -->
     <footer style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border-glass); text-align: center; color: var(--text-dim); font-size: 0.8rem;">
-      <p>✦ Armed Detective Agency • Yokohama Special Ability Records • Inspired by Osamu Dazai &amp; Bungo Stray Dogs ✦</p>
+      <p>✦ Ishan Janwa • B.Tech CSE (AI/ML), Newton School of Technology • S&amp;AI Portfolio ✦</p>
       <p style="margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan);">
-        "Have a pure, cheerful, and energetic suicide." — Osamu Dazai
+        GitHub: @Ishan3575 • Built with Three.js, GSAP &amp; Cosmic Glassmorphism
       </p>
     </footer>
 
   </div>
 
-  <!-- Application Logic & Cosmos Initialization with Cache-Busters -->
-  <script src="cosmos.js?v=2.6"></script>
-  <script src="app.js?v=2.6"></script>
+  <!-- Application Logic & Cosmos Initialization -->
+  <script src="cosmos.js?v=3.0"></script>
+  <script src="app.js?v=3.0"></script>
 </body>
 </html>

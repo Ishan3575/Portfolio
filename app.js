@@ -1,6 +1,6 @@
 // ==========================================================================
-// OSAMU DAZAI PORTFOLIO - Interactive App Controller
-// Handles Hover Triggers, Holographic Art Previews, Web Audio & Dynamic Cosmos
+// ISHAN JANWA PORTFOLIO - Interactive App Controller
+// Handles Hover Triggers, Holographic Technical Previews, Web Audio & Dynamic Cosmos
 // ==========================================================================
 
 (function () {
@@ -47,94 +47,58 @@
     return shuffled.slice(0, count);
   }
 
-  // Curated Literature Dataset (with dynamic random novel art & quotes)
-  const NOVEL_DATA_POOL = [
+  // Curated Technical Focus Datasets for Interactive Hologram Previews
+  const AI_DATA_POOL = [
     {
-      title: 'No Longer Human',
-      kanji: '人間失格',
-      author: 'Osamu Dazai',
-      img: 'assets/novel-no-longer-human.svg',
-      quote: '“Mine has been a life of much shame. I can’t even guess what it must be to live the life of a human being.”',
-      theme: 'Existential Isolation & Vulnerability'
+      badge: 'Groq LPU Streaming',
+      title: 'Verdant AI (snai-practice-ai)',
+      desc: 'Next.js 16 + TypeScript AI chat app with sub-second Groq token streaming, dynamic model picker, and server-side Tavily/Serper web search.',
+      meta: 'Next.js 16 • Groq SDK • TypeScript'
     },
     {
-      title: 'The Setting Sun',
-      kanji: '斜陽',
-      author: 'Osamu Dazai',
-      img: 'assets/novel-setting-sun.svg',
-      quote: '“Victims. A victim of a transitional period of morality. That is what we both certainly are.”',
-      theme: 'Decline of Aristocracy & Passion'
+      badge: 'Multimodal Vision',
+      title: 'Touch Grass AI Verifier',
+      desc: 'Server-side Gemini 3.8 Flash verification API assessing outdoor ecological cleanup & nature-walk photos with structured JSON confidence.',
+      meta: 'Gemini Vision • Node.js • REST'
     },
     {
-      title: 'Rashomon',
-      kanji: '羅生門',
-      author: 'Ryunosuke Akutagawa',
-      img: 'assets/novel-rashomon.svg',
-      quote: '“Beyond good and evil under the desolate Kyoto twilight.”',
-      theme: 'Psychological Duality & Survival'
+      badge: 'Offline Speech',
+      title: 'Local Piper TTS Module',
+      desc: 'Contributed offline text-to-speech synthesis generating OGG/Opus voice digests without cloud APIs for Blue_Axolotls.',
+      meta: 'Python • Piper TTS • Merged PR #2'
     },
     {
-      title: 'Crime & Punishment',
-      kanji: '罪と罰',
-      author: 'Fyodor Dostoevsky',
-      img: 'assets/novel-crime-punishment.svg',
-      quote: '“Pain and suffering are always inevitable for a large intelligence and a deep heart.”',
-      theme: 'Guilt, Redemption & Rationality'
-    },
-    {
-      title: 'Run, Melos!',
-      kanji: '走れメロス',
-      author: 'Osamu Dazai',
-      img: 'assets/novel-setting-sun.svg',
-      quote: '“True friendship is sworn not in words, but through unbreakable resolve.”',
-      theme: 'Loyalty & Human Faith'
-    },
-    {
-      title: 'The Schoolgirl',
-      kanji: '女生徒',
-      author: 'Osamu Dazai',
-      img: 'assets/novel-no-longer-human.svg',
-      quote: '“Tomorrow will probably be another day like today. Happiness will never come.”',
-      theme: 'Poignant Melancholy & Consciousness'
+      badge: 'Prompt Engineering',
+      title: 'S&AI Training & Agents',
+      desc: 'Exploring structured system prompts, tool-calling workflows, and AI-assisted software verification.',
+      meta: 'Prompting • LLM Evaluation'
     }
   ];
 
-  // Curated Dazai Anime Art & Scene Dataset (incorporating your selected Dazai image + arts)
-  const ANIME_DATA_POOL = [
+  const QUANT_DATA_POOL = [
     {
-      title: 'Osamu Dazai Portrait',
-      sub: 'Official Armed Detective Agency Art',
-      img: 'images/dazai%20fanart.jpg',
-      desc: 'Enigmatic senior strategist gazing across Yokohama.',
-      tag: 'Strategic Enigma'
+      badge: 'WorldQuant Achievement',
+      title: 'Gold Tier Quant Researcher',
+      desc: 'Reached Gold status by researching, backtesting, and submitting ~30 quantitative alphas across market datasets.',
+      meta: 'Gold Tier • ~30 Alphas'
     },
     {
-      title: 'No Longer Human (人間失格)',
-      sub: 'Ability Nullification',
-      img: 'assets/dazai-fanart-1.svg',
-      desc: 'Azure nullification aura shattering enemy abilities on contact.',
-      tag: 'Combat & Nullification'
+      badge: 'Signal Quality',
+      title: 'Excellent & Good Alphas',
+      desc: 'Engineered multiple Excellent- and Good-rated alpha signals balancing Sharpe ratio, turnover, and drawdown.',
+      meta: 'Alpha Modeling • Risk Control'
     },
     {
-      title: 'Bar Lupin (Dark Era)',
-      sub: 'Age 18 • Port Mafia',
-      img: 'assets/dazai-fanart-2.svg',
-      desc: 'A quiet toast with Odasaku and Ango in the Yokohama underground.',
-      tag: 'Memory & Loyalty'
+      badge: 'Core Language',
+      title: 'Python for FOP & Data',
+      desc: 'Building strong foundations in Python during Fundamentals of Programming (FOP) for algorithmic problem solving and quant analysis.',
+      meta: 'Python • FOP • Data Structures'
     },
     {
-      title: 'Yokohama Twilight Harbor',
-      sub: 'Agency HQ Rooftop',
-      img: 'assets/dazai-fanart-3.svg',
-      desc: 'Watching over the city after preventing the fall of the Moby Dick.',
-      tag: 'Guardian of the Harbor'
-    },
-    {
-      title: 'Double Suicide Reverie',
-      sub: 'River Seine & Tsurumi Stream',
-      img: 'images/dazai%20fanart.jpg',
-      desc: 'Floating peacefully downstream while contemplating life and eternity.',
-      tag: 'Philosophical Musings'
+      badge: 'Research Mindset',
+      title: 'Hypothesis-Driven Testing',
+      desc: 'Iterating on statistical hypotheses, avoiding overfitting, and validating signal stability out-of-sample.',
+      meta: 'Quantitative Finance'
     }
   ];
 
@@ -475,85 +439,12 @@
     });
   }
 
-  // 1. Novel Literature Preview (Randomized each hover)
+  // 1. AI & Prompt Engineering Preview
   function renderNovelPreview(titleElem, subElem, gridElem) {
-    titleElem.innerHTML = `📚 Famous Literature &amp; Influences`;
-    subElem.innerText = `OSAMU DAZAI • RYUNOSUKE AKUTAGAWA • FYODOR DOSTOEVSKY`;
-    
-    const randomNovels = getRandomItems(NOVEL_DATA_POOL, 4);
+    titleElem.innerHTML = `🤖 AI Engineering &amp; Prompting`;
+    subElem.innerText = `GROQ LPU • GEMINI VISION • PIPER TTS • S&AI`;
 
-    gridElem.innerHTML = randomNovels.map(novel => `
-      <div class="preview-art-card">
-        <div class="preview-art-img-wrap">
-          <img src="${novel.img}" alt="${novel.title}" loading="lazy">
-        </div>
-        <div class="preview-art-details">
-          <div class="preview-art-title">${novel.title}</div>
-          <div class="preview-art-meta">${novel.author}</div>
-          <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.35rem; font-style: italic;">
-            ${novel.quote}
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 2. Anime & Dazai Fanart Preview (Randomized each hover with your Dazai artwork)
-  function renderAnimePreview(titleElem, subElem, gridElem) {
-    titleElem.innerHTML = `✨ Bungo Stray Dogs &amp; Dazai Fanart Archive`;
-    subElem.innerText = `OFFICIAL ART • ABILITY RENDER • YOKOHAMA CHRONICLES`;
-
-    const randomAnime = getRandomItems(ANIME_DATA_POOL, 4);
-
-    gridElem.innerHTML = randomAnime.map(item => `
-      <div class="preview-art-card">
-        <div class="preview-art-img-wrap">
-          <img src="${item.img}" alt="${item.title}" loading="lazy">
-        </div>
-        <div class="preview-art-details">
-          <div class="preview-art-title">${item.title}</div>
-          <div class="preview-art-meta">${item.sub}</div>
-          <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.35rem;">
-            ${item.desc}
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 3. Suicide Philosophy Info Dossier (Data & Lore instead of generic images)
-  function renderSuicidePhilosophyPreview(titleElem, subElem, gridElem) {
-    titleElem.innerHTML = `🌊 Suicide Philosophy • Dossier &amp; Lore`;
-    subElem.innerText = `OSAMU DAZAI • THE SEARCH FOR A POETIC DEPARTURE`;
-
-    const suicideData = [
-      {
-        badge: 'Core Ideology',
-        title: 'The Guide to Suicide',
-        desc: 'Relentlessly researching the iconic red-covered handbook for painless and poetic ways to exit existence.',
-        meta: 'Favorite Reading Material'
-      },
-      {
-        badge: 'Prerequisite',
-        title: 'Lover’s Double Suicide',
-        desc: 'Adamantly refusing single suicide: “A double suicide is impossible alone! It must be with an alluring partner.”',
-        meta: 'Shinjuu (心中) Custom'
-      },
-      {
-        badge: 'Underlying Pain',
-        title: 'Existential Emptiness',
-        desc: 'A profound psychological alienation from mankind: feeling too deeply the suffering and hypocrisy of mortals.',
-        meta: 'No Longer Human Core'
-      },
-      {
-        badge: 'Paradox of Life',
-        title: 'Survival Instinct',
-        desc: 'Despite eccentric suicidal attempts, constantly saving allies and orchestrating brilliant survival masterplans.',
-        meta: 'Armed Agency Guardian'
-      }
-    ];
-
-    gridElem.innerHTML = suicideData.map(item => `
+    gridElem.innerHTML = AI_DATA_POOL.map(item => `
       <div class="feature-info-card">
         <div class="feature-info-badge">${item.badge}</div>
         <div class="feature-info-title">${item.title}</div>
@@ -563,39 +454,96 @@
     `).join('');
   }
 
-  // 4. Tactical Chess & Grandmaster Deduction (Data & Lore instead of generic images)
-  function renderChessDeductionPreview(titleElem, subElem, gridElem) {
-    titleElem.innerHTML = `♟️ Tactical Chess &amp; Strategic Supremacy`;
-    subElem.innerText = `YOKOHAMA STRATEGIC DOSSIER • MIND GAMES &amp; DEDUCTION`;
+  // 2. Quantitative Finance & Alpha Research Preview
+  function renderAnimePreview(titleElem, subElem, gridElem) {
+    titleElem.innerHTML = `📈 Quantitative Finance &amp; Alpha Research`;
+    subElem.innerText = `GOLD TIER • ~30 ALPHAS • PYTHON`;
 
-    const chessData = [
+    gridElem.innerHTML = QUANT_DATA_POOL.map(item => `
+      <div class="feature-info-card">
+        <div class="feature-info-badge">${item.badge}</div>
+        <div class="feature-info-title">${item.title}</div>
+        <div class="feature-info-desc">${item.desc}</div>
+        <div class="feature-info-meta">${item.meta}</div>
+      </div>
+    `).join('');
+  }
+
+  // 3. Open-Source & S&AI Contributions Preview
+  function renderSuicidePhilosophyPreview(titleElem, subElem, gridElem) {
+    titleElem.innerHTML = `🧩 S&amp;AI Open-Source Contributions`;
+    subElem.innerText = `S-AI-PROJECTS/AWK • 10 VERIFIED PULL REQUESTS`;
+
+    const ossData = [
       {
-        badge: 'Grandmaster Foresight',
-        title: '50 Moves Ahead',
-        desc: 'Anticipates opponent moves weeks in advance, engineering traps that adversaries walk into voluntarily.',
-        meta: 'Predicted Guild War Outcome'
+        badge: 'R06-T041 to R06-T043',
+        title: 'Test Cases & Mutation Checks',
+        desc: 'Documented canonical UUID mappings (kindergarten-garden), reproducible test generation (pascals-triangle), and NR/NF mutation checks (two-fer).',
+        meta: 'PRs #62, #63, #64'
       },
       {
-        badge: 'Meursault Mental Duel',
-        title: 'Heartbeat Cryptography',
-        desc: 'Communicated across maximum-security isolation cells with Ango using coded pulse rhythms to defeat Fyodor.',
-        meta: 'Vs. Fyodor Dostoevsky'
+        badge: 'R06-T044 to R06-T046',
+        title: 'Complexity & Alternative Solutions',
+        desc: 'Clarified bitwise loop invariants (eliuds-eggs), benchmarked scaling (space-age), and built a portable POSIX alternative (word-count).',
+        meta: 'PRs #65, #66, #67'
       },
       {
-        badge: 'Dual Alignment',
-        title: 'Tripartite Strategy',
-        desc: 'Masterminded the secret alliance between the Special Ability Division, Armed Agency, and Port Mafia.',
-        meta: 'Yokohama Tripartite Pact'
+        badge: 'R06-T047 & R06-T050',
+        title: 'AWK Contract Hints',
+        desc: 'Explained numeric vs string coercion pitfalls (luhn) and uppercase/scoring decision tables (scrabble-score) with automated BATS checks.',
+        meta: 'PRs #68, #71'
       },
       {
-        badge: 'Human Chess Pieces',
-        title: 'Mentorship & Synergy',
-        desc: 'Unleashed the legendary Soukoku (Double Black) with Chuya and shaped the New Soukoku (Atsushi & Akutagawa).',
-        meta: 'Twin Dark Architecture'
+        badge: 'R06-T048 & R06-T049',
+        title: 'Isolated Runners & Metadata',
+        desc: 'Built path-traversal-safe config validators (poker) and SHA256-verified isolated test runners (yacht) protecting learner stubs.',
+        meta: 'PRs #69, #70'
       }
     ];
 
-    gridElem.innerHTML = chessData.map(item => `
+    gridElem.innerHTML = ossData.map(item => `
+      <div class="feature-info-card">
+        <div class="feature-info-badge">${item.badge}</div>
+        <div class="feature-info-title">${item.title}</div>
+        <div class="feature-info-desc">${item.desc}</div>
+        <div class="feature-info-meta">${item.meta}</div>
+      </div>
+    `).join('');
+  }
+
+  // 4. Full-Stack Web, App & Cybersecurity Exploration Preview
+  function renderChessDeductionPreview(titleElem, subElem, gridElem) {
+    titleElem.innerHTML = `🛡️ Full-Stack &amp; Security Exploration`;
+    subElem.innerText = `FRONTEND • BACKEND • CYBERSECURITY • MACHINE RESEARCH`;
+
+    const stackData = [
+      {
+        badge: 'Frontend & UI',
+        title: 'React, Next.js & Three.js',
+        desc: 'Crafting responsive glassmorphic interfaces, interactive 3D cosmos scenes, and real-time streaming chat UIs.',
+        meta: 'HTML5 • CSS3 • Tailwind v4'
+      },
+      {
+        badge: 'Backend & APIs',
+        title: 'Node.js & Next.js Routes',
+        desc: 'Designing server-side API proxies so LLM and Vision keys never leak to client bundles, plus server-verified scoring.',
+        meta: 'Node.js • REST APIs'
+      },
+      {
+        badge: 'Security Mindset',
+        title: 'Path & Key Safety',
+        desc: 'Practicing path-traversal prevention in course checkers and strict server-side secret isolation in AI web apps.',
+        meta: 'Cybersecurity • Integrity'
+      },
+      {
+        badge: 'Continuous Learning',
+        title: 'App Dev & ML Research',
+        desc: 'Actively exploring cross-platform app development and foundational machine learning research in 1st Year B.Tech.',
+        meta: 'Newton School of Technology'
+      }
+    ];
+
+    gridElem.innerHTML = stackData.map(item => `
       <div class="feature-info-card">
         <div class="feature-info-badge">${item.badge}</div>
         <div class="feature-info-title">${item.title}</div>
